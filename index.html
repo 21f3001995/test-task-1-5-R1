@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Total</title>
+    <script>
+        async function fetchData() {
+            const response = await fetch('data.csv');
+            const data = await response.text();
+            const rows = data.split('\n').slice(1);
+            let totalSales = 0;
+
+            rows.forEach(row => {
+                const columns = row.split(',');
+                if (columns.length > 1) {
+                    totalSales += parseFloat(columns[1]);
+                }
+            });
+
+            document.getElementById('total-sales').innerText = totalSales;
+        }
+
+        window.onload = fetchData;
+    </script>
+</head>
+<body>
+    <h1>Total Sales</h1>
+    <div id="total-sales">0</div>
+</body>
+</html>
